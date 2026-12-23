@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# KernelSU Next / Magisk installer for OPD2403 Native HDR Stack (v1.0.1)
+# KernelSU Next / Magisk installer for OPD2403 Native HDR Stack (v1.0.2)
 # Pure POSIX sh / BusyBox / toybox — zero Python dependency, zero stock binaries bundled.
 
 # Allow dry-run testing without KernelSU ui_print / abort helpers
@@ -12,8 +12,6 @@ fi
 
 STOCK_QDCM="${STOCK_QDCM:-/vendor/etc/display/qdcm_calib_data_Dual_dsi_csot_nt36532_video_mode_panel_with_DSC.json}"
 STOCK_SF="${STOCK_SF:-/system/bin/surfaceflinger}"
-EXPECTED_SF_SHA256="f1984589d29680a091abc38626b7f29a0deec098f9ad47186b7570fd8137092f"
-PATCH_OFFSET_DEC=4523828           # 0x450734 on OxygenOS 16.0.1.301
 PATCH_OLD_HEX="081045bd"           # bd451008: ldr s8, [x0, #0x510]
 PATCH_NEW_OCT='\037\040\003\325'   # 1f 20 03 d5 (d503201f: nop)
 # Unique 44-byte ARM64 sequence covering 0x450710..0x45073b (08 10 45 bd is at +36)
@@ -198,14 +196,27 @@ mkdir -p "$MODPATH/system/bin"
 
 SF_SHA256="$(sha256sum "$STOCK_SF" | awk '{print $1}')"
 TARGET_OFFSET=""
+FAST_PATH_LABEL=""
 
-if [ "$SF_SHA256" = "$EXPECTED_SF_SHA256" ] && [ -z "${FORCE_PATTERN_SCAN:-}" ]; then
-  ui_print "- SurfaceFlinger matches OxygenOS 16.0.1.301 fast-path SHA-256."
-  OLD_HEX="$(dd if="$STOCK_SF" bs=1 skip="$PATCH_OFFSET_DEC" count=4 2>/dev/null | od -An -tx1 | tr -d ' \n')"
+if [ -z "${FORCE_PATTERN_SCAN:-}" ]; then
+  case "$SF_SHA256" in
+    f1984589d29680a091abc38626b7f29a0deec098f9ad47186b7570fd8137092f)
+      TARGET_OFFSET=4523828          # 0x450734
+      FAST_PATH_LABEL="OxygenOS 16.0.1.301"
+      ;;
+    f45f63e40acd630d5de73ac6f0f7d14f248ad2eb58ee130db92ab36b0ab2b2dc)
+      TARGET_OFFSET=5695364          # 0x56e784
+      FAST_PATH_LABEL="OxygenOS 17 (community build)"
+      ;;
+  esac
+fi
+
+if [ -n "$TARGET_OFFSET" ]; then
+  ui_print "- SurfaceFlinger matches $FAST_PATH_LABEL fast-path SHA-256 (offset $TARGET_OFFSET)."
+  OLD_HEX="$(dd if="$STOCK_SF" bs=1 skip="$TARGET_OFFSET" count=4 2>/dev/null | od -An -tx1 | tr -d ' \n')"
   if [ "$OLD_HEX" != "$PATCH_OLD_HEX" ]; then
-    abort "Fast-path byte mismatch at 0x450734: got '$OLD_HEX', expected '$PATCH_OLD_HEX'."
+    abort "Fast-path byte mismatch at offset $TARGET_OFFSET: got '$OLD_HEX', expected '$PATCH_OLD_HEX'."
   fi
-  TARGET_OFFSET="$PATCH_OFFSET_DEC"
 else
   ui_print "- Running cross-version ARM64 pattern scan on SurfaceFlinger (build=$BUILD_ID)..."
   command -v hexdump >/dev/null 2>&1 || abort "hexdump applet missing; cannot run cross-version pattern scan."
@@ -274,4 +285,4 @@ if [ -z "${DRY_RUN:-}" ]; then
   set_perm "$MODPATH/system_ext/etc/permissions/oplus.display.hdr_uidimming.xml" 0 0 0644 u:object_r:system_file:s0
 fi
 
-ui_print "- OPD2403 Native HDR Stack v1.0.1 installed. Reboot to apply."
+ui_print "- OPD2403 Native HDR Stack v1.0.2 installed. Reboot to apply."

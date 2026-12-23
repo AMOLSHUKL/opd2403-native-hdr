@@ -1,6 +1,6 @@
 id=opd2403_display_hdr_config
 name=OPD2403 Native HDR Stack
-version=v1.0.1
-versionCode=101
+version=v1.0.2
+versionCode=102
 author=local
 description=Native HDR calibration for OnePlus Pad 2 (OPD2403): CSOT-Novatek DisplayDeviceConfig & backlight_calib XMLs, UI dimming feature flag, Busybox-safe QDCM HDR patcher (304/302/308), and cross-version SurfaceFlinger SDR-dimming fix.
