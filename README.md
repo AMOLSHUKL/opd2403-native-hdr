@@ -1,4 +1,4 @@
-# OPD2403 Native HDR Stack (`v1.0`)
+# OPD2403 Native HDR Stack (`v1.0.1`)
 
 True AOSP HDR luminance separation and SDR UI dimming on the **OnePlus Pad 2 (`OPD2403` / `OP5DAAL1`)** running **OxygenOS `16.0.1.301`**.
 
@@ -30,8 +30,8 @@ This release contains **zero stock OS binaries or unmodified OS files**. The Ker
 ## Installation & Factory-Reset Restore Checklist
 
 1. **Flash the module:**
-   - Download `OPD2403-Native-HDR-v1.0.zip` from the **GitHub Releases** page (verify against `SHA256SUMS.txt`).
-   - Open **KernelSU Next Manager** (or Magisk) → **Modules** → **Install** → select `OPD2403-Native-HDR-v1.0.zip`.
+   - Download `OPD2403-Native-HDR-v1.0.1.zip` from the **GitHub Releases** page (verify against `SHA256SUMS.txt`).
+   - Open **KernelSU Next Manager** (or Magisk) → **Modules** → **Install** → select `OPD2403-Native-HDR-v1.0.1.zip`.
    - *Re-flashing note:* If re-flashing over an active install, disable or remove the module and reboot first so `customize.sh` reads the unpatched stock `surfaceflinger` binary.
    - Confirm the installer prints:
      - `Device verified: model=OPD2403 device=OP5DAAL1`
