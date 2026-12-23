@@ -1,0 +1,12 @@
+# Release binaries (attached to GitHub Releases, not tracked in git)
+*.zip
+*.apk
+*.idsig
+*.keystore
+
+# Build artifacts & temp files
+aosphdrbridge-src/out/
+*.bak
+*.tmp
+*~
+.DS_Store
