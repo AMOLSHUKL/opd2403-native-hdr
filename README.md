@@ -42,7 +42,7 @@ Optional scripts in `extras/` can be run as root after reboot:
 ## Quick FAQ
 
 **Best brightness slider level for HDR?**
-Around 70 percent (~170 nits SDR). That gives you comfortable normal brightness while leaving full 5x headroom up to the 846-nit panel ceiling. Pushing the slider to 100 percent leaves almost no headroom above SDR white.
+Around 45 percent (~170 nits SDR). That gives you comfortable normal brightness while leaving full 5x headroom up to the 846-nit panel ceiling. Pushing the slider to 100 percent leaves almost no headroom above SDR white.
 
 **Why does Lightroom stop at +2.3 EV while HDR10 video goes higher?**
 Lightroom requests a maximum 5x (+2.3 EV) display ratio on Android. HDR10 video players request higher ratios and can reach up to 8x (+3.0 EV) at lower slider levels.
